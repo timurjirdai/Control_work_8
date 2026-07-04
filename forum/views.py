@@ -1,4 +1,4 @@
-from django.shortcuts import render
+
 from django.views.generic import ListView, CreateView, DetailView
 from .models import Topic
 from django.contrib.auth.mixins import LoginRequiredMixin

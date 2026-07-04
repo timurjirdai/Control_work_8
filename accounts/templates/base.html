@@ -31,9 +31,9 @@
     
                 {% if user.is_authenticated %}
     
-                    {% comment %} <a class="btn btn-outline-light btn-sm" href="{% url 'profile' user.id %}">
+                    <a class="btn btn-outline-light btn-sm" href="{% url 'profile' user.pk %}">
                         Профиль
-                    </a> {% endcomment %}
+                    </a>
     
                     <a class="btn btn-danger btn-sm" href="{% url 'logout' %}">
                         Выйти
