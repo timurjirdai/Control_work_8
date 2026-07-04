@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4 text-center">Все темы</h2>
+
+<div class="list-group">
+
+    {% for topic in topics %}
+
+        <a href="{{ topic.get_absolute_url }}"
+           class="list-group-item list-group-item-action">
+
+            <div class="d-flex justify-content-between">
+
+                <div>
+
+                    <h5>{{ topic.title }}</h5>
+
+                    <small>
+                        Автор:
+                        {{ topic.author.username }}
+                    </small>
+
+                </div>
+
+                <div class="text-end">
+
+                    <small>
+                        {{ topic.created_at|date:"d.m.Y H:i" }}
+                    </small>
+
+                    <br>
+
+                    Ответов:
+                    {{ topic.replies.count }}
+
+                </div>
+
+            </div>
+
+        </a>
+
+    {% empty %}
+
+        <p>Тем пока нет.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

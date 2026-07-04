@@ -8,11 +8,55 @@
 </head>
 <body>
 
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" href="/">Forum</a>
-    </div>
-</nav>
+    <nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+        <div class="container d-flex align-items-center">
+
+            <div class="d-flex gap-2">
+                <a class="nav-link text-white" href="{% url 'home' %}">Главная</a>
+    
+                {% comment %} {% if user.is_authenticated %}
+                    <a class="nav-link text-white" href="{% url 'create_topic' %}">
+                        Создать тему
+                    </a>
+                {% endif %} {% endcomment %}
+            </div>
+
+            <form class="d-flex mx-auto" method="GET" action="{% url 'home' %}">
+                <input class="form-control form-control-sm me-2" 
+                       type="search" 
+                       name="q" 
+                       placeholder="Поиск...">
+                <button class="btn btn-outline-light btn-sm">Поиск</button>
+            </form>
+
+            <div class="d-flex gap-2">
+    
+                {% if user.is_authenticated %}
+    
+                    {% comment %} <a class="btn btn-outline-light btn-sm" href="{% url 'profile' user.id %}">
+                        Профиль
+                    </a> {% endcomment %}
+    
+                    <a class="btn btn-danger btn-sm" href="{% url 'logout' %}">
+                        Выйти
+                    </a>
+    
+                {% else %}
+    
+                    <a class="btn btn-outline-light btn-sm" href="{% url 'login' %}">
+                        Вход
+                    </a>
+    
+                    <a class="btn btn-warning btn-sm" href="{% url 'register' %}">
+                        Регистрация
+                    </a>
+    
+                {% endif %}
+    
+            </div>
+    
+        </div>
+    </nav>
 
 <div class="container mt-4">
     {% block content %}
