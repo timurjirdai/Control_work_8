@@ -4,12 +4,14 @@ from forum.forms import ReplyForm
 from .models import Reply, Topic
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.urls import reverse_lazy
+from django.core.paginator import Paginator
 
 
 class HomeView(ListView):
     model = Topic
     template_name = 'forum/home.html'
     context_object_name = 'topics'
+    paginate_by = 2
 
 
 class TopicCreateView(LoginRequiredMixin, CreateView):
@@ -28,13 +30,20 @@ class TopicDetailView(DetailView):
     model = Topic
     template_name = 'forum/topic_detail.html'
     context_object_name = 'topic'
+    
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
         replies = self.object.replies.select_related('author')
 
-        context['replies'] = replies
+        paginator = Paginator(replies, 5)
+
+        page_number = self.request.GET.get('page')
+        page_obj = paginator.get_page(page_number)
+
+        context['replies'] = page_obj
+        context['page_obj'] = page_obj
         context['form'] = ReplyForm()
 
         context['user_topic_reply_count'] = replies.filter(
