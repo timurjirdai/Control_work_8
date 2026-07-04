@@ -3,17 +3,65 @@
 {% block content %}
 
 <div class="container mt-4">
-
     <h2>{{ topic.title }}</h2>
 
     <p class="text-muted">
-        Автор: {{ topic.author.username }} |
-        {{ topic.created_at }}
+        {{ topic.author.username }} | {{ topic.created_at }}
     </p>
 
     <hr>
-
     <p>{{ topic.content }}</p>
+    <hr>
+
+    <h5>Ответы</h5>
+
+    {% for reply in replies %}
+        <div class="border rounded p-2 mb-2">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+
+                <div class="d-flex align-items-center">
+                    {% if reply.author.avatar %}
+                        <a href="{% url "profile" user.pk %}"><img src="{{ reply.author.avatar.url }}" 
+                            alt="{{ reply.author.username }}" 
+                            class="rounded-circle me-2" 
+                            style="width: 40px; height: 40px; object-fit: cover;"></a>
+                    {% endif %}
+
+                    <strong>
+                        <a href="{% url 'profile' user.pk %}" style="text-decoration: none; color: gray;">
+                            {{ reply.author.username }}
+                        </a>
+                    </strong>
+
+                </div>
+
+                <small class="text-muted">
+                    {{ reply.created_at }}
+                </small>
+
+            </div>
+            <p class="mb-0">{{ reply.content }}</p>
+        </div>
+    {% empty %}
+        <p>Пока нет ответов</p>
+    {% endfor %}
+
+    <hr>
+
+    {% if user.is_authenticated %}
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="btn btn-primary">
+                Отправить
+            </button>
+        </form>
+
+    {% else %}
+        <p>Чтобы ответить — войдите в систему</p>
+    {% endif %}
 
 </div>
 

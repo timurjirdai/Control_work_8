@@ -1,4 +1,6 @@
+from django.shortcuts import redirect
 from django.views.generic import ListView, CreateView, DetailView
+from forum.forms import ReplyForm
 from .models import Topic
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
@@ -20,8 +22,33 @@ class TopicCreateView(LoginRequiredMixin, CreateView):
         form.instance.author = self.request.user
         return super().form_valid(form)
     
-    
+
+
 class TopicDetailView(DetailView):
     model = Topic
     template_name = 'forum/topic_detail.html'
     context_object_name = 'topic'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['replies'] = self.object.replies.all()
+        context['form'] = ReplyForm()
+
+        return context
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+
+        if not request.user.is_authenticated:
+            return redirect('login')
+
+        form = ReplyForm(request.POST)
+
+        if form.is_valid():
+            reply = form.save(commit=False)
+            reply.topic = self.object
+            reply.author = request.user
+            reply.save()
+
+        return redirect('topic_detail', pk=self.object.pk)
