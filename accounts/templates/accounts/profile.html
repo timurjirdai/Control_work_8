@@ -51,7 +51,35 @@
         </div>
 
     </div>
+    <div class="list-group mt-3">
+        {% for topic in profile_user.topics.all %}
+            <a href="{{ topic.get_absolute_url }}" class="text-decoration-none text-dark">
+                <div class="border rounded p-3 mb-2 row align-items-center g-0">
+                    
+                    <div class="col fw-semibold text-truncate pe-3">
+                        {{ topic.title }}
+                    </div>
 
+                    <div class="col-md-2 col-4 text-muted small text-end text-md-start">
+                        {{ topic.author.username }}
+                    </div>
+
+                    <div class="col-md-3 col-5 text-muted small text-center">
+                        {{ topic.created_at|date:"d.m.Y H:i" }}
+                    </div>
+
+                    <div class="col-md-1 col-3 text-muted small text-end">
+                        {{ topic.comments.count }}
+                    </div>
+
+                </div>
+            </a>
+        {% empty %}
+            <div class="alert alert-light border text-muted">
+                Этот пользователь ещё не создал ни одной темы.
+            </div>
+        {% endfor %}
+    </div>
 </div>
 
 {% endblock %}

@@ -25,8 +25,7 @@ class TopicCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
     
 
-
-class TopicDetailView(DetailView):
+class TopicDetailView(LoginRequiredMixin, DetailView):
     model = Topic
     template_name = 'forum/topic_detail.html'
     context_object_name = 'topic'
@@ -81,7 +80,6 @@ class ReplyUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
         reply = self.get_object()
         return reply.author == self.request.user
     
-
 
 class ReplyDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = Reply
