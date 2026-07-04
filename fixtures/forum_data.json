@@ -1,0 +1,219 @@
+[
+{
+    "model": "accounts.user",
+    "pk": 1,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$N15oWtB8q43kK3RLvrwrxH$F7YfVcJNWla/9Jo6XFl5wAhVqErEaijZT/z6l4Yrwns=",
+        "last_login": "2026-07-04T10:18:21.561Z",
+        "is_superuser": true,
+        "username": "admin",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2026-07-04T06:00:07.515Z",
+        "avatar": "",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "accounts.user",
+    "pk": 2,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$SgASMhT9r0aeMtr1c27Hs4$7So1deLq1JyOlzxjwsq+5VvLodLuLXgK50wxcKAaJb0=",
+        "last_login": "2026-07-04T10:41:27.080Z",
+        "is_superuser": false,
+        "username": "gibrony228",
+        "first_name": "AKOPIAN",
+        "last_name": "EDUARD",
+        "email": "artemkuprianov347@gmail.com",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-07-04T07:12:50.385Z",
+        "avatar": "avatars/9283a2782077aa60375726ef03ffcdac.jpg",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "accounts.user",
+    "pk": 3,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$872QbI8w4RFoHLssuy7LVA$XHVS0BtwAMrwFJVGF52bpWWoHu431e8dobIZKk8/LSc=",
+        "last_login": "2026-07-04T10:31:41.910Z",
+        "is_superuser": false,
+        "username": "moder",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-07-04T09:52:14.167Z",
+        "avatar": "",
+        "groups": [
+            1
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "forum.topic",
+    "pk": 2,
+    "fields": {
+        "title": "цуйуцййцуйуц",
+        "content": "цйуйуцуцййуцйцуйцу",
+        "author": 1,
+        "created_at": "2026-07-04T06:47:56.896Z"
+    }
+},
+{
+    "model": "forum.topic",
+    "pk": 3,
+    "fields": {
+        "title": "тема 5",
+        "content": "фвыывфвыфвфыфывфыв",
+        "author": 2,
+        "created_at": "2026-07-04T07:26:53.713Z"
+    }
+},
+{
+    "model": "forum.topic",
+    "pk": 4,
+    "fields": {
+        "title": "Тема 5",
+        "content": "фыввфыфывфвы",
+        "author": 2,
+        "created_at": "2026-07-04T10:41:38.906Z"
+    }
+},
+{
+    "model": "forum.topic",
+    "pk": 5,
+    "fields": {
+        "title": "тема 6",
+        "content": "фывфывфывфыв",
+        "author": 2,
+        "created_at": "2026-07-04T10:41:45.939Z"
+    }
+},
+{
+    "model": "forum.topic",
+    "pk": 6,
+    "fields": {
+        "title": "тема 7",
+        "content": "фыфывыфвыфвыуцйуццуйуцйуйц",
+        "author": 2,
+        "created_at": "2026-07-04T10:41:53.404Z"
+    }
+},
+{
+    "model": "forum.reply",
+    "pk": 1,
+    "fields": {
+        "topic": 2,
+        "author": 2,
+        "content": "эта очень крут",
+        "created_at": "2026-07-04T07:32:48.487Z"
+    }
+},
+{
+    "model": "forum.reply",
+    "pk": 2,
+    "fields": {
+        "topic": 2,
+        "author": 2,
+        "content": "фывыфвфвывфывфы",
+        "created_at": "2026-07-04T07:38:04.432Z"
+    }
+},
+{
+    "model": "forum.reply",
+    "pk": 4,
+    "fields": {
+        "topic": 3,
+        "author": 2,
+        "content": "ыфвыфвфыввфывфыфвы",
+        "created_at": "2026-07-04T08:22:27.142Z"
+    }
+},
+{
+    "model": "forum.reply",
+    "pk": 5,
+    "fields": {
+        "topic": 2,
+        "author": 2,
+        "content": "йццуйуцййуцц",
+        "created_at": "2026-07-04T08:39:18.845Z"
+    }
+},
+{
+    "model": "forum.reply",
+    "pk": 6,
+    "fields": {
+        "topic": 2,
+        "author": 2,
+        "content": "йцуцйуйуцуцй",
+        "created_at": "2026-07-04T08:39:20.211Z"
+    }
+},
+{
+    "model": "forum.reply",
+    "pk": 7,
+    "fields": {
+        "topic": 2,
+        "author": 2,
+        "content": "ййуцйуцйцйцйц",
+        "created_at": "2026-07-04T08:39:22.116Z"
+    }
+},
+{
+    "model": "forum.reply",
+    "pk": 8,
+    "fields": {
+        "topic": 2,
+        "author": 2,
+        "content": "йцуйцуйцууйцуцуйуцййуцуйц",
+        "created_at": "2026-07-04T08:39:24.183Z"
+    }
+},
+{
+    "model": "forum.reply",
+    "pk": 9,
+    "fields": {
+        "topic": 2,
+        "author": 2,
+        "content": "йцуйцуйцуйцу",
+        "created_at": "2026-07-04T08:39:31.088Z"
+    }
+},
+{
+    "model": "forum.reply",
+    "pk": 10,
+    "fields": {
+        "topic": 2,
+        "author": 2,
+        "content": "уццууцйуйцуйц",
+        "created_at": "2026-07-04T08:39:35.638Z"
+    }
+},
+{
+    "model": "forum.reply",
+    "pk": 11,
+    "fields": {
+        "topic": 2,
+        "author": 2,
+        "content": "йуцйуцйуцйуцйуц",
+        "created_at": "2026-07-04T08:39:38.383Z"
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 1,
+    "fields": {
+        "name": "moderator",
+        "permissions": []
+    }
+}
+]
