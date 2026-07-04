@@ -2,49 +2,27 @@
 
 {% block content %}
 
-<h2 class="mb-4 text-center">Все темы</h2>
+<div class="container mt-4">
 
-<div class="list-group">
+    <div class="mb-3 text-center">
+        <h2>Темы</h2>
+    </div>
 
     {% for topic in topics %}
+        <a href="{{ topic.get_absolute_url }}" class="text-decoration-none text-dark">
+            <div class="border rounded p-3 mb-2">
 
-        <a href="{{ topic.get_absolute_url }}"
-           class="list-group-item list-group-item-action">
+                <h5>{{ topic.title }}</h5>
 
-            <div class="d-flex justify-content-between">
-
-                <div>
-
-                    <h5>{{ topic.title }}</h5>
-
-                    <small>
-                        Автор:
-                        {{ topic.author.username }}
-                    </small>
-
-                </div>
-
-                <div class="text-end">
-
-                    <small>
-                        {{ topic.created_at|date:"d.m.Y H:i" }}
-                    </small>
-
-                    <br>
-
-                    Ответов:
-                    {{ topic.replies.count }}
-
-                </div>
+                <small>
+                    Автор: {{ topic.author.username }} |
+                    {{ topic.created_at }}
+                </small>
 
             </div>
-
         </a>
-
     {% empty %}
-
-        <p>Тем пока нет.</p>
-
+        <p>Тем пока нет</p>
     {% endfor %}
 
 </div>
