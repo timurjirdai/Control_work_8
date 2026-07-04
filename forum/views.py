@@ -13,6 +13,14 @@ class HomeView(ListView):
     context_object_name = 'topics'
     paginate_by = 2
 
+    def get_queryset(self):
+        query = self.request.GET.get('q')
+        queryset = Topic.objects.all()
+
+        if query:
+            queryset = queryset.filter(title__icontains=query)
+            
+        return queryset
 
 class TopicCreateView(LoginRequiredMixin, CreateView):
     model = Topic
