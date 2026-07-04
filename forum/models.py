@@ -42,3 +42,6 @@ class Reply(models.Model):
 
     def __str__(self):
         return f"{self.author} - {self.topic}"
+    
+    def get_author_replies_count_in_topic(self):
+        return Reply.objects.filter(topic=self.topic, author=self.author).count()

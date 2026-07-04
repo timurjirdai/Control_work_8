@@ -21,20 +21,20 @@
 
                 <div class="d-flex align-items-center">
                     {% if reply.author.avatar %}
-                        <a href="{% url "profile" user.pk %}"><img src="{{ reply.author.avatar.url }}" 
+                        <a href="{% url "profile" reply.author.pk %}"><img src="{{ reply.author.avatar.url }}" 
                             alt="{{ reply.author.username }}" 
                             class="rounded-circle me-2" 
                             style="width: 40px; height: 40px; object-fit: cover;"></a>
                     {% endif %}
 
                     <strong>
-                        <a href="{% url 'profile' user.pk %}" style="text-decoration: none; color: gray;">
+                        <a href="{% url 'profile' reply.author.pk %}" style="text-decoration: none; color: gray;">
                             {{ reply.author.username }}
                         </a>
                     </strong>
 
                     <small class="text-muted">
-                        ({{ user_topic_reply_count }} комментариев)
+                        ({{ reply.get_author_replies_count_in_topic }} комментариев)
                     </small>
                 </div>
 
@@ -48,7 +48,7 @@
 
                 <p class="mb-0 text-break">{{ reply.content }}</p>
 
-                {% if user == reply.author %}
+                {% if is_moderator or user == reply.author %}
                     <div class="d-flex gap-2 ms-3 flex-shrink-0">
                         <a href="{% url 'reply_edit' reply.pk %}" class="btn btn-sm btn-outline-primary">
                             Изменить

@@ -4,19 +4,19 @@
 
 <div class="container mt-4">
 
-    <div class="mb-3 text-center">
-        <h2>Темы</h2>
-    </div>
+    <div class="mb-3 text-center"> <h2>Темы</h2> </div>
 
     {% for topic in topics %}
+        <div class="border rounded p-3 mb-2 position-relative bg-white shadow-sm list-group-item-action">
 
-        <div class="border rounded p-3 mb-2 position-relative bg-white shadow-sm">
+            <a href="{{ topic.get_absolute_url }}" class="stretched-link"></a>
             <div class="row align-items-center g-0">
 
                 <div class="col-md-9 col-12 row align-items-center g-0">
-                    <a href="{{ topic.get_absolute_url }}" class="text-decoration-none text-dark col fw-semibold text-truncate pe-3">
+
+                    <div class="col fw-semibold text-truncate pe-3 text-dark">
                         {{ topic.title }}
-                    </a>
+                    </div>
 
                     <div class="col-md-3 col-4 text-muted small text-md-start text-end">
                         {{ topic.author.username }}
@@ -31,8 +31,8 @@
                     </div>
                 </div>
 
-                <div class="col-md-3 col-12 text-end mt-2 mt-md-0">
-                    {% if user == topic.author %}
+                <div class="col-md-3 col-12 text-end mt-2 mt-md-0 position-relative" style="z-index: 2;">
+                    {% if user == topic.author or is_moderator %}
                         <a href="{% url 'topic_edit' topic.pk %}" class="btn btn-sm btn-outline-primary me-1">
                             Изменить
                         </a>

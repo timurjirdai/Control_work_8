@@ -1,13 +1,15 @@
 from django.shortcuts import redirect
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
 from forum.forms import ReplyForm
+from forum.mixins import ModeratorContextMixin, ModeratorOrAuthorMixin
 from .models import Reply, Topic
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.urls import reverse_lazy
 from django.core.paginator import Paginator
+from forum.permissions import is_moderator
 
 
-class HomeView(ListView):
+class HomeView(ModeratorContextMixin, ListView):
     model = Topic
     template_name = 'forum/home.html'
     context_object_name = 'topics'
@@ -33,7 +35,7 @@ class TopicCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
     
 
-class TopicDetailView(LoginRequiredMixin, DetailView):
+class TopicDetailView(LoginRequiredMixin, ModeratorContextMixin, DetailView):
     model = Topic
     template_name = 'forum/topic_detail.html'
     context_object_name = 'topic'
@@ -76,7 +78,7 @@ class TopicDetailView(LoginRequiredMixin, DetailView):
         return redirect('topic_detail', pk=self.object.pk)
     
 
-class TopicUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+class TopicUpdateView(LoginRequiredMixin, ModeratorContextMixin, ModeratorOrAuthorMixin, UpdateView):
     model = Topic
     fields = ['title', 'content']
     template_name = 'forum/topic_form.html'
@@ -84,39 +86,25 @@ class TopicUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     def get_success_url(self):
         return self.object.get_absolute_url()
 
-    def test_func(self):
-        return self.get_object().author == self.request.user
 
-
-class TopicDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+class TopicDeleteView(LoginRequiredMixin, ModeratorContextMixin, ModeratorOrAuthorMixin, DeleteView):
     model = Topic
     template_name = 'forum/topic_confirm_delete.html'
     success_url = reverse_lazy('home')
 
-    def test_func(self):
-        return self.get_object().author == self.request.user
 
-
-class ReplyUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+class ReplyUpdateView(LoginRequiredMixin, ModeratorContextMixin, ModeratorOrAuthorMixin, UpdateView):
     model = Reply
     fields = ['content']
     template_name = 'forum/reply_form.html'
 
     def get_success_url(self):
         return self.object.topic.get_absolute_url()
-
-    def test_func(self):
-        reply = self.get_object()
-        return reply.author == self.request.user
     
 
-class ReplyDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+class ReplyDeleteView(LoginRequiredMixin, ModeratorContextMixin, ModeratorOrAuthorMixin, DeleteView):
     model = Reply
     template_name = 'forum/reply_confirm_delete.html'
 
     def get_success_url(self):
         return self.object.topic.get_absolute_url()
-
-    def test_func(self):
-        reply = self.get_object()
-        return reply.author == self.request.user
