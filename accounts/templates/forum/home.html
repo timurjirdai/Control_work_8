@@ -9,40 +9,50 @@
     </div>
 
     {% for topic in topics %}
-        <a href="{{ topic.get_absolute_url }}" class="text-decoration-none text-dark">
-            <div class="border rounded p-3 mb-2 row align-items-center g-0">
-                
-                <div class="col fw-semibold text-truncate pe-3">
-                    {{ topic.title }}
+
+        <div class="border rounded p-3 mb-2 position-relative bg-white shadow-sm">
+            <div class="row align-items-center g-0">
+
+                <div class="col-md-9 col-12 row align-items-center g-0">
+                    <a href="{{ topic.get_absolute_url }}" class="text-decoration-none text-dark col fw-semibold text-truncate pe-3">
+                        {{ topic.title }}
+                    </a>
+
+                    <div class="col-md-3 col-4 text-muted small text-md-start text-end">
+                        {{ topic.author.username }}
+                    </div>
+
+                    <div class="col-md-4 col-5 text-muted small text-center">
+                        {{ topic.created_at|date:"d.m.Y H:i" }}
+                    </div>
+
+                    <div class="col-md-2 col-3 text-muted small text-end pe-md-3">
+                        Ответов {{ topic.replies.count }}
+                    </div>
                 </div>
 
-                <div class="col-md-2 col-4 text-muted small text-end text-md-start">
-                    {{ topic.author.username }}
-                </div>
-
-                <div class="col-md-3 col-5 text-muted small text-center">
-                    {{ topic.created_at|date:"d.m.Y H:i" }}
-                </div>
-
-                <div class="col-md-1 col-3 text-muted small text-end">
-                    Ответов {{ topic.replies.count }}
+                <div class="col-md-3 col-12 text-end mt-2 mt-md-0">
+                    {% if user == topic.author %}
+                        <a href="{% url 'topic_edit' topic.pk %}" class="btn btn-sm btn-outline-primary me-1">
+                            Изменить
+                        </a>
+                        <a href="{% url 'topic_delete' topic.pk %}" class="btn btn-sm btn-outline-danger">
+                            Удалить
+                        </a>
+                    {% endif %}
                 </div>
 
             </div>
-        </a>
+        </div>
+        
     {% empty %}
         <p class="text-center text-muted">Тем пока нет</p>
     {% endfor %}
-
 </div>
 
 <div class="d-flex justify-content-center mt-3">
-
     {% if page_obj.has_previous %}
-        <a class="btn btn-outline-primary btn-sm me-2"
-           href="?page={{ page_obj.previous_page_number }}">
-            Назад
-        </a>
+        <a class="btn btn-outline-primary btn-sm me-2" href="?page={{ page_obj.previous_page_number }}">Назад</a>
     {% endif %}
 
     <span class="mx-2">
@@ -50,11 +60,8 @@
     </span>
 
     {% if page_obj.has_next %}
-        <a class="btn btn-outline-primary btn-sm ms-2"
-           href="?page={{ page_obj.next_page_number }}">
-            Вперёд
-        </a>
+        <a class="btn btn-outline-primary btn-sm ms-2" href="?page={{ page_obj.next_page_number }}">Вперёд</a>
     {% endif %}
-
 </div>
+
 {% endblock %}

@@ -76,6 +76,27 @@ class TopicDetailView(LoginRequiredMixin, DetailView):
         return redirect('topic_detail', pk=self.object.pk)
     
 
+class TopicUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+    model = Topic
+    fields = ['title', 'content']
+    template_name = 'forum/topic_form.html'
+
+    def get_success_url(self):
+        return self.object.get_absolute_url()
+
+    def test_func(self):
+        return self.get_object().author == self.request.user
+
+
+class TopicDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+    model = Topic
+    template_name = 'forum/topic_confirm_delete.html'
+    success_url = reverse_lazy('home')
+
+    def test_func(self):
+        return self.get_object().author == self.request.user
+
+
 class ReplyUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     model = Reply
     fields = ['content']
