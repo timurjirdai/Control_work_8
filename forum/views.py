@@ -1,4 +1,3 @@
-
 from django.views.generic import ListView, CreateView, DetailView
 from .models import Topic
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -20,6 +19,7 @@ class TopicCreateView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.author = self.request.user
         return super().form_valid(form)
+    
     
 class TopicDetailView(DetailView):
     model = Topic

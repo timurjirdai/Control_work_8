@@ -7,10 +7,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-
     <nav class="navbar navbar-dark bg-dark navbar-expand-lg">
         <div class="container d-flex align-items-center">
-
             <div class="d-flex gap-2">
                 <a class="nav-link text-white" href="{% url 'home' %}">Главная</a>
 
@@ -35,9 +33,12 @@
                         Профиль
                     </a>
     
-                    <a class="btn btn-danger btn-sm" href="{% url 'logout' %}">
-                        Выйти
-                    </a>
+                    <form method="post" action="{% url 'logout' %}" class="d-inline">
+                        {% csrf_token %}
+                        <button class="btn btn-danger btn-sm">
+                            Выйти
+                        </button>
+                    </form>
     
                 {% else %}
     
@@ -50,7 +51,6 @@
                     </a>
     
                 {% endif %}
-    
             </div>
     
         </div>
