@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3>Удалить ответ?</h3>
+
+    <p>{{ object.content }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button class="btn btn-danger">
+            Да, удалить
+        </button>
+
+        <a href="{{ object.topic.get_absolute_url }}" class="btn btn-secondary">
+            Отмена
+        </a>
+    </form>
+</div>
+
+{% endblock %}

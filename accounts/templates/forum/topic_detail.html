@@ -40,8 +40,25 @@
                 </small>
 
             </div>
-            <p class="mb-0">{{ reply.content }}</p>
+
+            <div class="d-flex justify-content-between align-items-end mt-2">
+
+                <p class="mb-0 text-break">{{ reply.content }}</p>
+
+                {% if user == reply.author %}
+                    <div class="d-flex gap-2 ms-3 flex-shrink-0">
+                        <a href="{% url 'reply_edit' reply.pk %}" class="btn btn-sm btn-outline-primary">
+                            Изменить
+                        </a>
+                        <a href="{% url 'reply_delete' reply.pk %}" class="btn btn-sm btn-outline-danger">
+                            Удалить
+                        </a>
+                    </div>
+                {% endif %}
+                
+            </div>
         </div>
+
     {% empty %}
         <p>Пока нет ответов</p>
     {% endfor %}

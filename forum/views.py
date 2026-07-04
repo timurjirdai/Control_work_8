@@ -1,8 +1,8 @@
 from django.shortcuts import redirect
-from django.views.generic import ListView, CreateView, DetailView
+from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
 from forum.forms import ReplyForm
-from .models import Topic
-from django.contrib.auth.mixins import LoginRequiredMixin
+from .models import Reply, Topic
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.urls import reverse_lazy
 
 
@@ -31,10 +31,8 @@ class TopicDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-
         context['replies'] = self.object.replies.all()
         context['form'] = ReplyForm()
-
         return context
 
     def post(self, request, *args, **kwargs):
@@ -52,3 +50,29 @@ class TopicDetailView(DetailView):
             reply.save()
 
         return redirect('topic_detail', pk=self.object.pk)
+    
+
+class ReplyUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+    model = Reply
+    fields = ['content']
+    template_name = 'forum/reply_form.html'
+
+    def get_success_url(self):
+        return self.object.topic.get_absolute_url()
+
+    def test_func(self):
+        reply = self.get_object()
+        return reply.author == self.request.user
+    
+
+
+class ReplyDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+    model = Reply
+    template_name = 'forum/reply_confirm_delete.html'
+
+    def get_success_url(self):
+        return self.object.topic.get_absolute_url()
+
+    def test_func(self):
+        reply = self.get_object()
+        return reply.author == self.request.user
