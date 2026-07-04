@@ -10,19 +10,28 @@
 
     {% for topic in topics %}
         <a href="{{ topic.get_absolute_url }}" class="text-decoration-none text-dark">
-            <div class="border rounded p-3 mb-2">
+            <div class="border rounded p-3 mb-2 row align-items-center g-0">
+                
+                <div class="col fw-semibold text-truncate pe-3">
+                    {{ topic.title }}
+                </div>
 
-                <h5>{{ topic.title }}</h5>
+                <div class="col-md-2 col-4 text-muted small text-end text-md-start">
+                    {{ topic.author.username }}
+                </div>
 
-                <small>
-                    Автор: {{ topic.author.username }} |
-                    {{ topic.created_at }}
-                </small>
+                <div class="col-md-3 col-5 text-muted small text-center">
+                    {{ topic.created_at|date:"d.m.Y H:i" }}
+                </div>
+
+                <div class="col-md-1 col-3 text-muted small text-end">
+                    {{ topic.comments.count }}
+                </div>
 
             </div>
         </a>
     {% empty %}
-        <p>Тем пока нет</p>
+        <p class="text-center text-muted">Тем пока нет</p>
     {% endfor %}
 
 </div>
