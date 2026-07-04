@@ -32,18 +32,22 @@
 
         <div class="d-flex gap-4">
 
-            <div>
+            <div class="text-center">
                 <strong>{{ profile_user.topics.count }}</strong><br>
                 <small>Темы</small>
             </div>
 
-            <div>
+            <div class="text-center">
                 <strong>
                     {{ profile_user.topics.count }}
                 </strong><br>
                 <small>Всего постов</small>
             </div>
 
+            <div class="text-center">
+                <strong>{{ profile_user.replies.count }}</strong><br>
+                <small>Всего комментариев</small>
+            </div>
         </div>
 
     </div>

@@ -31,8 +31,16 @@ class TopicDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['replies'] = self.object.replies.all()
+
+        replies = self.object.replies.select_related('author')
+
+        context['replies'] = replies
         context['form'] = ReplyForm()
+
+        context['user_topic_reply_count'] = replies.filter(
+            author=self.request.user
+        ).count() if self.request.user.is_authenticated else 0
+
         return context
 
     def post(self, request, *args, **kwargs):
